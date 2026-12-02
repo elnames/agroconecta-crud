@@ -1,0 +1,71 @@
+{% extends 'cosechas/fragments/base.html' %}
+{% load humanize %}
+{% block title %}Lotes de cosecha{% endblock %}
+{% block main-content %}
+    <div class="row valign-wrapper" style="margin-bottom:0">
+        <div class="col s8"><h4 class="page-title">Lotes de cosecha</h4>
+            <p class="grey-text" style="margin-top:0">Pendientes por validar: {{ pendientes }}</p>
+        </div>
+        <div class="col s4">
+            <a class="waves-effect waves-light btn right green darken-2" href="{% url 'cosechas:lote-create' %}">
+                <i class="material-icons left">add</i>Registrar lote</a>
+        </div>
+    </div>
+
+    <form method="get" class="row valign-wrapper" style="margin-bottom:8px">
+        <div class="col s12 m6 campo">
+            <label for="q">Buscar por producto o productor</label>
+            <input id="q" name="q" type="text" value="{{ q }}">
+        </div>
+        <div class="col s8 m4 campo">
+            <label for="estado">Estado</label>
+            <select name="estado" id="estado" class="browser-default">
+                <option value="">Todos los estados</option>
+                {% for valor, nombre in estados %}
+                    <option value="{{ valor }}" {% if valor == estado_actual %}selected{% endif %}>{{ nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col s4 m2"><button class="btn grey darken-1" type="submit">Filtrar</button></div>
+    </form>
+
+    {% if not lotes %}
+        <div class="card-panel amber lighten-4">No se encontraron lotes.</div>
+    {% else %}
+        <table class="striped highlight responsive-table">
+            <thead>
+            <tr>
+                <th>Foto</th><th>Código</th><th>Producto</th><th>Productor</th>
+                <th>Cantidad</th><th>Calidad</th><th>Cosecha</th><th>Estado</th><th>Opciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for lote in lotes %}
+                <tr>
+                    <td>{% if lote.foto %}<img class="thumb" src="{{ lote.foto.url }}" alt="Foto {{ lote.codigo }}">{% endif %}</td>
+                    <td>{{ lote.codigo }}</td>
+                    <td>{{ lote.producto.name }}</td>
+                    <td>{{ lote.productor.name }}</td>
+                    <td>{{ lote.cantidad|floatformat:"-2"|intcomma }} {{ lote.producto.unidad }}</td>
+                    <td>{{ lote.get_calidad_display }}</td>
+                    <td>{{ lote.fecha_cosecha|date:"d-m-Y" }}</td>
+                    <td><span class="chip {{ lote.estado }}">{{ lote.get_estado_display }}</span></td>
+                    <td style="white-space:nowrap">
+                        <a class="btn-floating btn-small green" title="Ver" href="{{ lote.get_detail_url }}"><i class="material-icons">visibility</i></a>
+                        <a class="btn-floating btn-small orange" title="Editar" href="{{ lote.get_edit_url }}"><i class="material-icons">edit</i></a>
+                        <a class="btn-floating btn-small red" title="Eliminar" href="{{ lote.get_delete_url }}"><i class="material-icons">delete</i></a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% if is_paginated %}
+            <ul class="pagination center-align">
+                {% for n in paginator.page_range %}
+                    <li class="{% if n == page_obj.number %}active green{% else %}waves-effect{% endif %}">
+                        <a href="?page={{ n }}&estado={{ estado_actual }}&q={{ q|urlencode }}">{{ n }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endif %}
+{% endblock %}

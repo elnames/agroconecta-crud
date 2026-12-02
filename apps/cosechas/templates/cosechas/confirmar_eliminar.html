@@ -1,0 +1,17 @@
+{% extends 'cosechas/fragments/base.html' %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block main-content %}
+    <div class="row">
+        <div class="col s12 m8 offset-m2">
+            <div class="card-panel">
+                <h4 class="page-title">{{ titulo }}</h4>
+                <p>¿Está seguro de eliminar <b>{{ object }}</b>?</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <a class="btn-flat waves-effect" href="{{ volver }}">Cancelar</a>
+                    <button class="btn red darken-1 right" type="submit"><i class="material-icons left">delete</i>Eliminar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

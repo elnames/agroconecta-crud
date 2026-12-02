@@ -1,0 +1,30 @@
+{% extends 'cosechas/fragments/base.html' %}
+{% block title %}Productores{% endblock %}
+{% block main-content %}
+    <div class="row valign-wrapper">
+        <div class="col s8"><h4 class="page-title">Productores</h4></div>
+        <div class="col s4"><a class="btn right green darken-2" href="{% url 'cosechas:productor-create' %}"><i class="material-icons left">add</i>Nuevo productor</a></div>
+    </div>
+    {% if not productores %}
+        <div class="card-panel amber lighten-4">No hay productores registrados.</div>
+    {% else %}
+        <table class="striped highlight">
+            <thead><tr><th>Nombre</th><th>RUT</th><th>Comuna</th><th>Teléfono</th><th>Lotes</th><th>Opciones</th></tr></thead>
+            <tbody>
+            {% for p in productores %}
+                <tr>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.rut }}</td>
+                    <td>{{ p.comuna }}</td>
+                    <td>{{ p.telefono|default:"—" }}</td>
+                    <td>{{ p.total_lotes }}</td>
+                    <td style="white-space:nowrap">
+                        <a class="btn-floating btn-small orange" title="Editar" href="{% url 'cosechas:productor-edit' p.pk %}"><i class="material-icons">edit</i></a>
+                        <a class="btn-floating btn-small red" title="Eliminar" href="{% url 'cosechas:productor-delete' p.pk %}"><i class="material-icons">delete</i></a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

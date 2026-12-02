@@ -1,0 +1,32 @@
+{% extends 'cosechas/fragments/base.html' %}
+{% load humanize %}
+{% block title %}Productos{% endblock %}
+{% block main-content %}
+    <div class="row valign-wrapper">
+        <div class="col s8"><h4 class="page-title">Productos y stock</h4>
+            <p class="grey-text" style="margin-top:0">El stock considera solo lotes validados</p></div>
+        <div class="col s4"><a class="btn right green darken-2" href="{% url 'cosechas:producto-create' %}"><i class="material-icons left">add</i>Nuevo producto</a></div>
+    </div>
+    {% if not productos %}
+        <div class="card-panel amber lighten-4">No hay productos registrados.</div>
+    {% else %}
+        <table class="striped highlight">
+            <thead><tr><th>Producto</th><th>Unidad</th><th>Precio ref.</th><th>Stock disponible</th><th>Por validar</th><th>Opciones</th></tr></thead>
+            <tbody>
+            {% for p in productos %}
+                <tr>
+                    <td>{{ p.name }}</td>
+                    <td>{{ p.get_unidad_display }}</td>
+                    <td>${{ p.precio_referencia|intcomma }}</td>
+                    <td><b>{{ p.stock|default:0|floatformat:"-2"|intcomma }}</b> {{ p.unidad }}</td>
+                    <td class="grey-text">{{ p.pendiente|default:0|floatformat:"-2"|intcomma }} {{ p.unidad }}</td>
+                    <td style="white-space:nowrap">
+                        <a class="btn-floating btn-small orange" title="Editar" href="{% url 'cosechas:producto-edit' p.pk %}"><i class="material-icons">edit</i></a>
+                        <a class="btn-floating btn-small red" title="Eliminar" href="{% url 'cosechas:producto-delete' p.pk %}"><i class="material-icons">delete</i></a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

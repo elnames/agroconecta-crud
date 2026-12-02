@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: agroconecta-crud
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn crud.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

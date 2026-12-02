@@ -1,0 +1,44 @@
+{% extends 'cosechas/fragments/base.html' %}
+{% load humanize l10n %}
+{% block title %}{{ lote.codigo }}{% endblock %}
+{% block main-content %}
+    <div class="row">
+        <div class="col s12 m10 offset-m1 l8 offset-l2">
+            <div class="card">
+                <div class="card-image">
+                    <img src="{{ lote.foto.url }}" alt="Foto del lote {{ lote.codigo }}" style="height:340px; object-fit:cover;">
+                    <span class="card-title" style="background:rgba(0,0,0,.45); width:100%">{{ lote.codigo }} - {{ lote.producto.name }}</span>
+                </div>
+                <div class="card-content">
+                    <p><span class="chip {{ lote.estado }}">{{ lote.get_estado_display }}</span></p>
+                    <p><b>Productor:</b> {{ lote.productor.name }} ({{ lote.productor.comuna }})</p>
+                    <p><b>Cantidad:</b> {{ lote.cantidad|floatformat:"-2"|intcomma }} {{ lote.producto.get_unidad_display|lower }}</p>
+                    <p><b>Calidad:</b> {{ lote.get_calidad_display }}</p>
+                    <p><b>Fecha de cosecha:</b> {{ lote.fecha_cosecha|date:"d-m-Y" }}</p>
+                    <p><b>Ubicación:</b>
+                        {% if lote.tiene_ubicacion %}
+                            {{ lote.latitud }}, {{ lote.longitud }}
+                            <a href="https://www.openstreetmap.org/?mlat={{ lote.latitud|unlocalize }}&mlon={{ lote.longitud|unlocalize }}#map=15/{{ lote.latitud|unlocalize }}/{{ lote.longitud|unlocalize }}" target="_blank" rel="noopener">ver mapa</a>
+                        {% else %}<span class="grey-text">sin coordenadas</span>{% endif %}
+                    </p>
+                    {% if lote.observaciones %}<p><b>Observaciones:</b> {{ lote.observaciones }}</p>{% endif %}
+                    <p class="grey-text"><small>Registrado: {{ lote.created|date:"d-m-Y H:i" }} / Última modificación: {{ lote.updated|date:"d-m-Y H:i" }}</small></p>
+                </div>
+                <div class="card-action">
+                    <a href="{{ lote.get_edit_url }}">Editar</a>
+                    <a href="{{ lote.get_delete_url }}" class="red-text">Eliminar</a>
+                    <a href="{% url 'cosechas:home' %}" class="grey-text">Volver</a>
+                </div>
+                {% if request.user.is_staff and lote.estado == 'pendiente' %}
+                    <div class="card-action grey lighten-4" style="display:flex; gap:12px; align-items:center">
+                        <span class="grey-text text-darken-2" style="flex:1">Revisión del lote</span>
+                        <form method="post" action="{% url 'cosechas:lote-validar' lote.pk 'validado' %}">
+                            {% csrf_token %}<button class="btn green darken-2" type="submit"><i class="material-icons left">check</i>Validar</button></form>
+                        <form method="post" action="{% url 'cosechas:lote-validar' lote.pk 'rechazado' %}">
+                            {% csrf_token %}<button class="btn red lighten-1" type="submit"><i class="material-icons left">close</i>Rechazar</button></form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

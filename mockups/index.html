@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroConecta móvil - mockups</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #e9eee8; color: #1f2a1f; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 28px; padding: 28px; justify-content: center; }
+  .phone { width: 360px; height: 740px; background: #fff; border-radius: 34px; border: 10px solid #1d1d1f;
+           overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  body.single .phone { display: none; }
+  body.single .phone.active { display: flex; }
+  .status { height: 26px; background: #2e6b34; color: #e8f3e8; font-size: 12px; display: flex; justify-content: space-between; padding: 5px 16px; }
+  .bar { background: #2e6b34; color: #fff; padding: 12px 16px 16px; }
+  .bar h1 { font-size: 19px; font-weight: 600; }
+  .bar small { opacity: .85; font-size: 12px; }
+  .back { color: #fff; text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 6px; opacity: .9; }
+  .content { flex: 1; overflow: hidden; padding: 14px; background: #f5f7f4; }
+  .nav { height: 62px; border-top: 1px solid #dfe5dd; display: flex; background: #fff; }
+  .nav a { flex: 1; text-align: center; text-decoration: none; color: #6b776b; font-size: 11px; padding-top: 10px; }
+  .nav a .ic { display: block; width: 22px; height: 22px; margin: 0 auto 3px; border-radius: 6px; border: 2px solid currentColor; }
+  .nav a.on { color: #2e6b34; font-weight: 600; }
+  .card { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid #e3e8e1; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .muted { color: #6b776b; font-size: 12px; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 600; }
+  .t-pend { background: #fff3d6; color: #8a6100; } .t-val { background: #dcefdc; color: #22622a; } .t-rech { background: #fbe0de; color: #9b2c22; }
+  .btn { display: block; width: 100%; text-align: center; padding: 13px; border-radius: 10px; background: #2e6b34; color: #fff;
+         text-decoration: none; font-weight: 600; font-size: 15px; border: 0; margin-top: 10px; }
+  .btn.sec { background: #fff; color: #2e6b34; border: 1.5px solid #2e6b34; }
+  .btn.red { background: #fff; color: #9b2c22; border: 1.5px solid #c9564a; }
+  label { display: block; font-size: 12px; color: #4b574b; margin: 10px 0 4px; font-weight: 600; }
+  .inp { background: #fff; border: 1px solid #cfd8cd; border-radius: 9px; padding: 11px; font-size: 14px; color: #333; }
+  .photo { height: 120px; border: 2px dashed #9db89f; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+           color: #2e6b34; font-weight: 600; font-size: 14px; background: #eef5ee; flex-direction: column; gap: 4px; }
+  .gps { background: #e6f1fb; border: 1px solid #b8d3ee; color: #1f4d7a; border-radius: 9px; padding: 10px; font-size: 12px; margin-top: 10px; }
+  .fab { position: absolute; right: 18px; bottom: 80px; width: 56px; height: 56px; border-radius: 28px; background: #e08a1e; color: #fff;
+         font-size: 30px; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .stats { display: flex; gap: 8px; margin-bottom: 12px; }
+  .stats .card { flex: 1; text-align: center; margin: 0; padding: 10px 4px; }
+  .stats b { font-size: 20px; display: block; color: #2e6b34; }
+  .img { height: 150px; border-radius: 12px; background: linear-gradient(135deg, #c8a24a, #e4cf7b); margin-bottom: 10px; display: flex; align-items: flex-end; padding: 8px; color: #fff; font-size: 12px; }
+  .map { height: 90px; border-radius: 10px; background: repeating-linear-gradient(45deg, #dfe9dd 0 10px, #eaf1e8 10px 20px); position: relative; margin-top: 8px; }
+  .map::after { content: ""; position: absolute; left: 48%; top: 35%; width: 14px; height: 14px; border-radius: 7px; background: #c9564a; border: 3px solid #fff; }
+  .logo { width: 84px; height: 84px; border-radius: 22px; background: #2e6b34; color: #fff; font-size: 34px; font-weight: 700;
+          display: flex; align-items: center; justify-content: center; margin: 40px auto 14px; }
+  .banner { background: #fff3d6; color: #6e4d00; border-radius: 9px; padding: 10px; font-size: 12px; margin-bottom: 10px; border: 1px solid #f0d98f; }
+  .sync { background: #dcefdc; color: #22622a; border-radius: 9px; padding: 10px; font-size: 12px; margin-bottom: 10px; }
+  .bar2 { height: 8px; border-radius: 4px; background: #e3e8e1; margin-top: 6px; overflow: hidden; }
+  .bar2 i { display: block; height: 100%; background: #2e6b34; }
+  .label { text-align: center; font-size: 13px; color: #3c473c; margin-top: 8px; font-weight: 600; }
+  .col { display: flex; flex-direction: column; align-items: center; }
+  body.single .col .label { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 1. Login -->
+<div class="col"><div class="phone" id="login">
+  <div class="status"><span>9:41</span><span>4G</span></div>
+  <div class="content" style="background:#fff">
+    <div class="logo">AC</div>
+    <h2 style="text-align:center;font-size:22px">AgroConecta</h2>
+    <p class="muted" style="text-align:center;margin-bottom:24px">Cooperativa Valle Verde</p>
+    <label>Usuario</label><div class="inp">productor</div>
+    <label>Contraseña</label><div class="inp">••••••••••</div>
+    <a class="btn" href="#inicio">Ingresar</a>
+    <p class="muted" style="text-align:center;margin-top:18px">La sesión queda guardada para trabajar sin conexión en terreno</p>
+  </div>
+</div><div class="label">1. Ingreso</div></div>
+
+<!-- 2. Inicio / mis lotes -->
+<div class="col"><div class="phone" id="inicio">
+  <div class="status"><span>9:42</span><span>4G</span></div>
+  <div class="bar"><small>Hola, Juan Pérez</small><h1>Mis lotes</h1></div>
+  <div class="content">
+    <div class="stats">
+      <div class="card"><b>2</b><span class="muted">Pendientes</span></div>
+      <div class="card"><b>5</b><span class="muted">Validados</span></div>
+      <div class="card"><b>1</b><span class="muted">Rechazado</span></div>
+    </div>
+    <a href="#detalle" style="text-decoration:none;color:inherit"><div class="card"><div class="row"><b>L-00010 Choclo</b><span class="tag t-pend">Pendiente</span></div><div class="muted">12 sacos · Primera · 30/11/2026</div></div></a>
+    <div class="card"><div class="row"><b>L-00008 Palta Hass</b><span class="tag t-val">Validado</span></div><div class="muted">29 kg · Primera · 27/11/2026</div></div>
+    <div class="card"><div class="row"><b>L-00006 Tomate</b><span class="tag t-val">Validado</span></div><div class="muted">20 cajas · Segunda · 25/11/2026</div></div>
+    <div class="card"><div class="row"><b>L-00004 Lechuga</b><span class="tag t-rech">Rechazado</span></div><div class="muted">40 unidades · Descarte · 22/11/2026</div></div>
+  </div>
+  <a class="fab" href="#registrar">+</a>
+  <div class="nav"><a class="on" href="#inicio"><span class="ic"></span>Lotes</a><a href="#registrar"><span class="ic"></span>Registrar</a><a href="#stock"><span class="ic"></span>Stock</a><a href="#sincronizar"><span class="ic"></span>Sincronizar</a></div>
+</div><div class="label">2. Mis lotes</div></div>
+
+<!-- 3. Registrar lote -->
+<div class="col"><div class="phone" id="registrar">
+  <div class="status"><span>9:43</span><span>Sin señal</span></div>
+  <div class="bar"><a class="back" href="#inicio">&larr; Volver</a><h1>Registrar lote</h1></div>
+  <div class="content">
+    <a href="#registrar" style="text-decoration:none"><div class="photo"><span style="font-size:24px">[ cámara ]</span>Tomar foto del lote</div></a>
+    <div class="gps">Ubicación tomada del GPS: -34.1702, -70.7406 (precisión 8 m)</div>
+    <label>Producto</label><div class="inp">Choclo (saco)</div>
+    <div style="display:flex;gap:8px"><div style="flex:1"><label>Cantidad</label><div class="inp">12</div></div><div style="flex:1"><label>Calidad</label><div class="inp">Primera</div></div></div>
+    <label>Fecha de cosecha</label><div class="inp">30/11/2026</div>
+    <a class="btn" href="#sincronizar">Guardar lote</a>
+  </div>
+  <div class="nav"><a href="#inicio"><span class="ic"></span>Lotes</a><a class="on" href="#registrar"><span class="ic"></span>Registrar</a><a href="#stock"><span class="ic"></span>Stock</a><a href="#sincronizar"><span class="ic"></span>Sincronizar</a></div>
+</div><div class="label">3. Registrar lote (foto y GPS)</div></div>
+
+<!-- 4. Detalle -->
+<div class="col"><div class="phone" id="detalle">
+  <div class="status"><span>9:44</span><span>4G</span></div>
+  <div class="bar"><a class="back" href="#inicio">&larr; Mis lotes</a><h1>L-00010 Choclo</h1></div>
+  <div class="content">
+    <div class="img">Foto del lote</div>
+    <div class="card">
+      <div class="row"><span class="muted">Estado</span><span class="tag t-pend">Pendiente de validación</span></div>
+      <div class="row" style="margin-top:8px"><span class="muted">Cantidad</span><b>12 sacos</b></div>
+      <div class="row" style="margin-top:6px"><span class="muted">Calidad</span><b>Primera</b></div>
+      <div class="row" style="margin-top:6px"><span class="muted">Cosecha</span><b>30/11/2026</b></div>
+      <div class="map"></div>
+    </div>
+    <a class="btn sec" href="#registrar">Editar lote</a>
+    <p class="muted" style="text-align:center;margin-top:10px">Solo el administrador puede validar o rechazar</p>
+  </div>
+  <div class="nav"><a class="on" href="#inicio"><span class="ic"></span>Lotes</a><a href="#registrar"><span class="ic"></span>Registrar</a><a href="#stock"><span class="ic"></span>Stock</a><a href="#sincronizar"><span class="ic"></span>Sincronizar</a></div>
+</div><div class="label">4. Detalle del lote</div></div>
+
+<!-- 5. Stock -->
+<div class="col"><div class="phone" id="stock">
+  <div class="status"><span>9:45</span><span>4G</span></div>
+  <div class="bar"><small>Solo lotes validados</small><h1>Stock de la cooperativa</h1></div>
+  <div class="content">
+    <div class="card"><div class="row"><b>Lechuga costina</b><span>110 un.</span></div><div class="bar2"><i style="width:90%"></i></div><div class="muted" style="margin-top:4px">$650 por unidad</div></div>
+    <div class="card"><div class="row"><b>Choclo</b><span>34 sacos</span></div><div class="bar2"><i style="width:60%"></i></div><div class="muted" style="margin-top:4px">$14.000 por saco</div></div>
+    <div class="card"><div class="row"><b>Palta Hass</b><span>29 kg</span></div><div class="bar2"><i style="width:45%"></i></div><div class="muted" style="margin-top:4px">$3.200 por kg</div></div>
+    <div class="card"><div class="row"><b>Tomate limachino</b><span>20 cajas</span></div><div class="bar2"><i style="width:35%"></i></div><div class="muted" style="margin-top:4px">$9.500 por caja</div></div>
+    <p class="muted" style="text-align:center">Datos desde /api/productos/</p>
+  </div>
+  <div class="nav"><a href="#inicio"><span class="ic"></span>Lotes</a><a href="#registrar"><span class="ic"></span>Registrar</a><a class="on" href="#stock"><span class="ic"></span>Stock</a><a href="#sincronizar"><span class="ic"></span>Sincronizar</a></div>
+</div><div class="label">5. Stock</div></div>
+
+<!-- 6. Sincronizar -->
+<div class="col"><div class="phone" id="sincronizar">
+  <div class="status"><span>9:46</span><span>Sin señal</span></div>
+  <div class="bar"><h1>Sincronización</h1><small>Trabajo sin conexión</small></div>
+  <div class="content">
+    <div class="banner">Estás sin conexión. El lote L-00011 quedó guardado en el teléfono y se enviará cuando vuelva la señal.</div>
+    <div class="card"><div class="row"><b>L-00011 Choclo</b><span class="tag t-pend">En cola</span></div><div class="muted">12 sacos · foto y GPS guardados</div></div>
+    <div class="sync">Última sincronización: hoy 8:15, 3 lotes enviados</div>
+    <a class="btn" href="#inicio">Sincronizar ahora</a>
+    <a class="btn red" href="#login">Cerrar sesión</a>
+  </div>
+  <div class="nav"><a href="#inicio"><span class="ic"></span>Lotes</a><a href="#registrar"><span class="ic"></span>Registrar</a><a href="#stock"><span class="ic"></span>Stock</a><a class="on" href="#sincronizar"><span class="ic"></span>Sincronizar</a></div>
+</div><div class="label">6. Sincronización sin conexión</div></div>
+
+</div>
+<script>
+  // modo navegable: index.html?nav muestra una pantalla a la vez y los enlaces cambian de vista
+  if (location.search.indexOf('nav') !== -1) {
+    document.body.classList.add('single');
+    function show() {
+      var id = (location.hash || '#login').slice(1);
+      document.querySelectorAll('.phone').forEach(function (p) { p.classList.toggle('active', p.id === id); });
+    }
+    window.addEventListener('hashchange', show); show();
+  }
+</script>
+</body>
+</html>
