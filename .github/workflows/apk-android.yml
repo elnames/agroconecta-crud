@@ -1,0 +1,61 @@
+# Compila la app movil (Ionic + Capacitor) como APK de Android en cada cambio
+# y la publica en Releases para instalarla fuera de la tienda de aplicaciones.
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', '.github/workflows/apk-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias y compilar la web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Copiar la web al proyecto Android
+        run: npx cap sync android
+
+      - name: Compilar APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../agroconecta.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agroconecta-apk
+          path: agroconecta.apk
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: AgroConecta móvil v1.0.${{ github.run_number }}
+          body: APK de prueba de la app móvil de AgroConecta. Se instala en Android activando la instalación de apps de origen desconocido. Usuario de prueba productor / cosecha2026.
+          files: agroconecta.apk
+          make_latest: true

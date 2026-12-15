@@ -31,6 +31,7 @@ class Command(BaseCommand):
             User.objects.create_user('productor', password='cosecha2026')
 
         if Lote.objects.exists():
+            self.asociar_usuario()
             print('Ya hay datos cargados')
             return
 
@@ -69,4 +70,13 @@ class Command(BaseCommand):
             lote.foto.save('lote_demo_' + str(i + 1) + '.jpg', crear_foto(colores[i % 5]), save=False)
             lote.save()
 
+        self.asociar_usuario()
         print('Listo. Usuarios: admin/agro2026 y productor/cosecha2026')
+
+    def asociar_usuario(self):
+        # el usuario productor entra a la app movil como Juan Pérez
+        juan = Productor.objects.filter(name='Juan Pérez').first()
+        user = User.objects.filter(username='productor').first()
+        if juan and user and juan.usuario_id is None:
+            juan.usuario = user
+            juan.save()

@@ -22,7 +22,7 @@ class ProductoForm(forms.ModelForm):
 class ProductorForm(forms.ModelForm):
     class Meta:
         model = Productor
-        fields = ['name', 'rut', 'telefono', 'comuna']
+        fields = ['name', 'rut', 'telefono', 'comuna', 'usuario']
 
 
 class LoginForm(forms.Form):

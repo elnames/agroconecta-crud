@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AgroConecta</string>
+    <string name="title_activity_main">AgroConecta</string>
+    <string name="package_name">cl.agroconecta.app</string>
+    <string name="custom_url_scheme">cl.agroconecta.app</string>
+</resources>

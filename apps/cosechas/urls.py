@@ -35,5 +35,9 @@ urlpatterns = [
     path('productores/', include(productor_patterns)),
     # API JSON de solo lectura, primer paso para la app movil (propuesta semana 8)
     path('api/productos/', api.productos, name='api-productos'),
-    path('api/lotes/', api.lotes, name='api-lotes'),
+    path('api/token/', api.token, name='api-token'),
+    path('api/yo/', api.yo, name='api-yo'),
+    path('api/lotes/', api.LoteList.as_view(), name='api-lotes'),
+    path('api/lotes/<int:pk>/', api.LoteDetalle.as_view(), name='api-lote'),
+    path('api/mis-lotes/', api.MisLotes.as_view(), name='api-mis-lotes'),
 ]

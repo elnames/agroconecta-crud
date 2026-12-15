@@ -138,4 +138,52 @@ class ApiTests(TestCase):
 
     def test_api_lotes_requiere_login(self):
         r = self.client.get('/api/lotes/')
-        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r.status_code, 401)
+
+
+@override_settings(MEDIA_ROOT=MEDIA_TMP)
+class AppMovilTests(TestCase):
+    # pruebas de la API que usa la app movil (sumativa 4)
+
+    def setUp(self):
+        self.user = User.objects.create_user('prod', password='clave123')
+        self.otro = User.objects.create_user('otro', password='clave123')
+        self.producto = Producto.objects.create(name='Choclo', unidad='saco', precio_referencia=14000)
+        self.juan = Productor.objects.create(name='Juan', rut='3-5', comuna='Limache', usuario=self.user)
+        self.rosa = Productor.objects.create(name='Rosa', rut='4-3', comuna='La Cruz', usuario=self.otro)
+
+    def login(self, user='prod'):
+        r = self.client.post('/api/token/', {'username': user, 'password': 'clave123'})
+        self.assertEqual(r.status_code, 200)
+        return {'HTTP_AUTHORIZATION': 'Token ' + r.json()['token']}
+
+    def test_token_y_datos_del_usuario(self):
+        r = self.client.post('/api/token/', {'username': 'prod', 'password': 'mala'})
+        self.assertEqual(r.status_code, 400)
+        h = self.login()
+        r = self.client.get('/api/yo/', **h)
+        self.assertEqual(r.json()['productor'], 'Juan')
+
+    def test_crear_lote_desde_la_app(self):
+        h = self.login()
+        r = self.client.post('/api/lotes/', {
+            'producto': self.producto.pk, 'cantidad': '12', 'calidad': 'primera',
+            'fecha_cosecha': date.today().isoformat(), 'foto': imagen(),
+            'latitud': '-32.88', 'longitud': '-71.25', 'estado': 'validado'}, **h)
+        self.assertEqual(r.status_code, 201, r.content)
+        lote = Lote.objects.get()
+        # queda pendiente aunque la app mande otro estado, y asociado al productor del usuario
+        self.assertEqual(lote.estado, Lote.PENDIENTE)
+        self.assertEqual(lote.productor, self.juan)
+
+    def test_mis_lotes_solo_propios_y_editar_solo_pendiente(self):
+        mio = Lote.objects.create(producto=self.producto, productor=self.juan, cantidad=5,
+                                  fecha_cosecha=date.today(), foto=imagen(), estado=Lote.VALIDADO)
+        Lote.objects.create(producto=self.producto, productor=self.rosa, cantidad=7,
+                            fecha_cosecha=date.today(), foto=imagen())
+        h = self.login()
+        r = self.client.get('/api/mis-lotes/', **h)
+        self.assertEqual([l['id'] for l in r.json()], [mio.pk])
+        r = self.client.patch('/api/lotes/%d/' % mio.pk, {'cantidad': '9'},
+                              content_type='application/json', **h)
+        self.assertEqual(r.status_code, 403)

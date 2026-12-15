@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.urls import reverse_lazy
@@ -20,6 +21,10 @@ class Productor(BaseName):
     rut = models.CharField(max_length=12, unique=True, verbose_name='RUT')
     telefono = models.CharField(max_length=20, blank=True, verbose_name='Teléfono')
     comuna = models.CharField(max_length=80, verbose_name='Comuna')
+    # sumativa 4: el usuario con el que el productor entra a la app movil
+    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, blank=True,
+                                   on_delete=models.SET_NULL, related_name='productor',
+                                   verbose_name='Usuario de la app')
 
     class Meta:
         verbose_name = 'Productor'
